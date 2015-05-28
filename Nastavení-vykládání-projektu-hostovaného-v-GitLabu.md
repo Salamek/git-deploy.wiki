@@ -2,16 +2,29 @@ Toto je jednoduchý návod pro nastavení "vykládky" projektu hostovaného v Gi
 
 # Konfigurační soubor v kořenu projektu
 
-V kořenu každého projektu který chceme vykládat je třeba vytvořit konfigurační soubor `deploy.ini` s následujícím obsahem:
+V kořenu každého projektu který chceme vykládat je třeba vytvořit konfigurační soubor `deploy.py` s následujícím obsahem:
 
-    [deploy]    
-    ;Nastavení cílové destinace ve formátu URL (protokol://uživatel<:heslo>@doména.tld<:port>/cesta/vykládky) podporované protokoly jsou ftp (zastaralé FTO), ftps (FTP s šifrováním), sftp (SSH (SCP) -doporučeno)
-    ;Příklad nastavení FTP:
-    target = ftp://user:password@example.com:21/path/to/deploy
-    ;Příklad nastavení SCP (při použití privátního klíče):
-    ;target = sftp://user@example.com:22/path/to/deploy
-    ;Bool hodnota zda li vykládat projekt nebo ne (hodí se pro případ kdy má projekt více branches)
-    deploy = true
+    CONFIG = {
+      # Nastaveni cilu vykládky
+      'targets': [
+        {
+          # URI cile
+          'uri': 'sftp://user:password@example.com/path/to/deploy',
+
+          # Web hook pro spusteni akce po dokonceni vykladky
+          'web_hook': 'http://example.com/your_hook',
+
+
+          # Povoluje vykladku pro tento cil
+          'enabled': True
+        }
+      ],
+      # Nastaveni opravneni relativni k rootu GIT repozitare
+      'file_rights': {
+        'dir/file/*': 777,
+        'dir/file': 775
+      }
+    }
 
 # Konfigurace projektu na GitLabu pro aktivaci vykládky
 
