@@ -8,7 +8,7 @@ V kořenu každého projektu který chceme vykládat je třeba vytvořit konfigu
       # Nastaveni cilu vykládky
       'targets': [
         {
-          # URI cile
+          # Nastavení cílové destinace ve formátu URL (protokol://uživatel<:heslo>@doména.tld<:port>/cesta/vykládky) podporované protokoly jsou ftp (zastaralé FTP), ftps (FTP s šifrováním), sftp (SSH (SCP) -doporučeno)
           'uri': 'sftp://user:password@example.com/path/to/deploy',
 
           # Web hook pro spusteni akce po dokonceni vykladky
